@@ -1,6 +1,12 @@
-"""Entraîne le modèle de zéro sur data/corpus.txt et sauvegarde modele.json."""
+"""Entraîne le modèle de zéro sur data/corpus.txt et sauvegarde modele.json.
+
+10 % des lignes du corpus sont mises de côté comme validation : le modèle
+ne les voit jamais pendant l'entraînement, ce qui permet de mesurer s'il
+généralise au lieu de simplement mémoriser.
+"""
 
 import argparse
+import random
 from pathlib import Path
 
 from modele import ModeleLangage, vocabulaire_depuis
@@ -10,24 +16,34 @@ RACINE = Path(__file__).parent
 
 def main() -> None:
     parseur = argparse.ArgumentParser(description=__doc__)
-    parseur.add_argument("--etapes", type=int, default=3000)
+    parseur.add_argument("--etapes", type=int, default=15000)
     parseur.add_argument("--corpus", type=Path, default=RACINE / "data" / "corpus.txt")
     parseur.add_argument("--sortie", type=Path, default=RACINE / "modele.json")
     args = parseur.parse_args()
 
     texte = args.corpus.read_text(encoding="utf-8")
+    lignes = [ligne for ligne in texte.splitlines() if ligne.strip()]
+    random.Random(7).shuffle(lignes)
+    coupure = int(len(lignes) * 0.9)
+    texte_entrainement = "\n".join(lignes[:coupure])
+    texte_validation = "\n".join(lignes[coupure:])
+
     modele = ModeleLangage(vocabulaire_depuis(texte))
-    x, y = modele.exemples(texte)
+    parametres = sum(p.size for p in modele.parametres.values())
+    x_val, y_val = modele.exemples(texte_validation)
     print(f"corpus : {len(texte)} caractères, vocabulaire : {len(modele.vocabulaire)}")
-    print(f"perte avant entraînement : {modele.perte(x, y):.4f}")
+    print(f"paramètres : {parametres}")
+    print(f"perte de validation avant entraînement : {modele.perte(x_val, y_val):.4f}")
 
-    modele.entrainer(texte, etapes=args.etapes)
+    modele.entrainer(texte_entrainement, etapes=args.etapes,
+                     afficher_toutes=1500)
 
-    print(f"perte après entraînement : {modele.perte(x, y):.4f}")
+    print(f"perte de validation après entraînement : {modele.perte(x_val, y_val):.4f}")
     modele.sauvegarder(args.sortie)
     print(f"modèle sauvegardé dans {args.sortie}")
-    print("\nexemple de génération :")
-    print(modele.generer("bonjour", longueur=200, graine=1))
+    for debut in ("bonjour", "le matin", "pour comprendre"):
+        print(f"\nexemple de génération à partir de « {debut} » :")
+        print(modele.generer(debut, longueur=180, temperature=0.7, graine=1))
 
 
 if __name__ == "__main__":

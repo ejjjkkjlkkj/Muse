@@ -23,9 +23,9 @@ class ModeleLangage:
     def __init__(
         self,
         vocabulaire: list[str],
-        contexte: int = 8,
-        dimension_embedding: int = 16,
-        dimension_cachee: int = 64,
+        contexte: int = 12,
+        dimension_embedding: int = 20,
+        dimension_cachee: int = 96,
         graine: int = 42,
     ) -> None:
         self.vocabulaire = vocabulaire
@@ -127,7 +127,7 @@ class ModeleLangage:
         self,
         texte: str,
         etapes: int = 3000,
-        taille_lot: int = 64,
+        taille_lot: int = 128,
         taux: float = 0.01,
         graine: int = 0,
         afficher_toutes: int = 500,
@@ -137,7 +137,10 @@ class ModeleLangage:
         historique = []
         for etape in range(1, etapes + 1):
             indices = rng.integers(0, len(x), size=min(taille_lot, len(x)))
-            perte = self._un_pas(x[indices], y[indices], taux)
+            # Le taux d'apprentissage décroît jusqu'à 10 % de sa valeur
+            # initiale, pour affiner les poids en fin d'entraînement.
+            taux_etape = taux * (1 - 0.9 * (etape - 1) / max(etapes - 1, 1))
+            perte = self._un_pas(x[indices], y[indices], taux_etape)
             if etape == 1 or etape % afficher_toutes == 0 or etape == etapes:
                 historique.append(perte)
                 print(f"étape {etape:5d}/{etapes}  perte du lot : {perte:.4f}")
