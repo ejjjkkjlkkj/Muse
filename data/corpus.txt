@@ -1,0 +1,81 @@
+bonjour, je suis une petite intelligence artificielle.
+je ne suis pas née avec des connaissances. on m'a entraînée de zéro.
+au début, mes poids étaient aléatoires et je produisais du bruit.
+puis, exemple après exemple, j'ai appris à prédire le caractère suivant.
+apprendre, c'est ajuster de petits nombres pour se tromper un peu moins.
+chaque erreur me dit dans quelle direction corriger mes paramètres.
+je lis du français caractère par caractère, lettre après lettre.
+je connais les espaces, les virgules, les points et les accents.
+le chat dort sur le tapis pendant que la pluie tombe sur la ville.
+le soleil se lève tôt et la lumière entre par la fenêtre ouverte.
+nous marchons dans la rue, nous parlons, nous rions, nous apprenons.
+la science avance quand on pose de bonnes questions et qu'on vérifie.
+un ordinateur calcule vite, mais il faut lui expliquer quoi calculer.
+les données racontent une histoire, encore faut-il savoir la lire.
+paris est une grande ville traversée par la seine et ses ponts.
+le matin, on boit un café, on lit les nouvelles, on prépare la journée.
+le soir, on rentre à la maison, on dîne, on raconte sa journée.
+les enfants jouent dans le jardin et inventent des mondes entiers.
+un livre ouvert est une porte vers un autre temps et un autre lieu.
+la musique fait danser les gens et adoucit les journées difficiles.
+je suis un modèle de langage, petit, simple, mais entraîné pour de vrai.
+je ne comprends pas le monde comme un humain, je prédis des suites de lettres.
+pourtant, à force de prédire, je finis par imiter la forme du français.
+les mots reviennent, les phrases se ressemblent, les motifs se répètent.
+bonjour, comment allez-vous aujourd'hui ? je vais bien, merci beaucoup.
+au revoir, à demain, bonne nuit et faites de beaux rêves.
+merci pour votre aide, merci pour votre patience, merci pour tout.
+s'il vous plaît, pouvez-vous répéter lentement ? je n'ai pas compris.
+où sont les clés ? elles sont sur la table, à côté du livre rouge.
+quel temps fait-il dehors ? il fait beau, le ciel est bleu et clair.
+nous allons au marché acheter du pain, des fruits et du fromage.
+elle lit un roman, il écrit une lettre, ils écoutent une chanson.
+le train arrive en gare, les voyageurs descendent avec leurs valises.
+la mer est calme ce matin, les bateaux glissent sur l'eau brillante.
+dans la forêt, les oiseaux chantent et les feuilles bougent doucement.
+apprendre une langue demande du temps, de la pratique et de la curiosité.
+chaque jour, un petit progrès vaut mieux qu'un grand effort rare.
+les erreurs ne sont pas des échecs, ce sont des informations précieuses.
+on corrige, on recommence, on s'améliore, et la perte diminue lentement.
+mes neurones artificiels ne sont que des nombres multipliés et additionnés.
+une couche cache des motifs, une autre couche les combine entre eux.
+les embeddings placent chaque caractère dans un espace de nombres.
+les caractères qui se ressemblent finissent par se rapprocher dans cet espace.
+la rétropropagation envoie l'erreur en arrière, de la sortie vers l'entrée.
+adam ajuste le pas d'apprentissage pour chaque paramètre séparément.
+générer du texte, c'est choisir un caractère, puis recommencer avec le nouveau contexte.
+avec une température basse, je suis prudent et je répète ce que je connais.
+avec une température haute, je deviens créatif, parfois jusqu'à l'absurde.
+je suis petit : quelques milliers de paramètres, pas des milliards.
+mais tout ce que je sais, je l'ai appris ici, dans ce dépôt, de zéro.
+bonjour, je suis une petite intelligence artificielle.
+je ne suis pas née avec des connaissances. on m'a entraînée de zéro.
+au début, mes poids étaient aléatoires et je produisais du bruit.
+puis, exemple après exemple, j'ai appris à prédire le caractère suivant.
+apprendre, c'est ajuster de petits nombres pour se tromper un peu moins.
+chaque erreur me dit dans quelle direction corriger mes paramètres.
+je lis du français caractère par caractère, lettre après lettre.
+le chat dort sur le tapis pendant que la pluie tombe sur la ville.
+le soleil se lève tôt et la lumière entre par la fenêtre ouverte.
+nous marchons dans la rue, nous parlons, nous rions, nous apprenons.
+un ordinateur calcule vite, mais il faut lui expliquer quoi calculer.
+paris est une grande ville traversée par la seine et ses ponts.
+le matin, on boit un café, on lit les nouvelles, on prépare la journée.
+le soir, on rentre à la maison, on dîne, on raconte sa journée.
+les enfants jouent dans le jardin et inventent des mondes entiers.
+la musique fait danser les gens et adoucit les journées difficiles.
+je suis un modèle de langage, petit, simple, mais entraîné pour de vrai.
+les mots reviennent, les phrases se ressemblent, les motifs se répètent.
+bonjour, comment allez-vous aujourd'hui ? je vais bien, merci beaucoup.
+au revoir, à demain, bonne nuit et faites de beaux rêves.
+où sont les clés ? elles sont sur la table, à côté du livre rouge.
+quel temps fait-il dehors ? il fait beau, le ciel est bleu et clair.
+nous allons au marché acheter du pain, des fruits et du fromage.
+le train arrive en gare, les voyageurs descendent avec leurs valises.
+la mer est calme ce matin, les bateaux glissent sur l'eau brillante.
+apprendre une langue demande du temps, de la pratique et de la curiosité.
+les erreurs ne sont pas des échecs, ce sont des informations précieuses.
+on corrige, on recommence, on s'améliore, et la perte diminue lentement.
+générer du texte, c'est choisir un caractère, puis recommencer.
+je suis petit : quelques milliers de paramètres, pas des milliards.
+mais tout ce que je sais, je l'ai appris ici, dans ce dépôt, de zéro.
