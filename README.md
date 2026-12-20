@@ -99,12 +99,59 @@ python3 preparer_corpus_litterature.py pg19657.txt pg54873.txt
 La température règle le hasard : basse, le modèle est prudent ; haute,
 il devient créatif, parfois jusqu'à l'absurde.
 
-## Pour aller plus loin
+## Le Transformer texte + code
 
-- Passer à un vrai Transformer avec attention (contexte beaucoup plus long)
-- Entraîner plus longtemps, sur les romans entiers et d'autres auteurs
-  du domaine public (Maupassant, Dumas, Balzac…)
-- Découper le texte en sous-mots plutôt qu'en caractères
+Le dépôt contient aussi un **Transformer causal écrit de zéro** en NumPy
+([`transformer.py`](transformer.py)) : attention multi-têtes, connexions
+résiduelles, LayerNorm, embeddings de position, rétropropagation manuelle
+vérifiée par gradient numérique, Adam, warmup et décroissance cosinus.
+Aucun poids pré-entraîné : tout part de valeurs aléatoires.
+
+- contexte : 64 caractères, dimension 80, 4 têtes, 2 couches
+- **179 314 paramètres**
+- corpus mixte de 1 108 328 caractères
+  ([`data/corpus_complet.txt`](data/corpus_complet.txt), construit par
+  [`preparer_corpus_complet.py`](preparer_corpus_complet.py)) : blocs
+  `### texte` (Hugo, Verne, français écrit pour le projet) et blocs
+  `### code` (le code de ce projet et un échantillon de la bibliothèque
+  standard Python, sous licence PSF)
+- entraînement : 1 500 étapes, environ 43 minutes sur CPU
+- perte de validation (blocs jamais vus) : texte **5,07 → 1,65**,
+  code **5,13 → 1,81**
+
+```bash
+python3 preparer_corpus_complet.py
+python3 entrainer_transformer.py --etapes 1500
+python3 generer_transformer.py --mode texte "le capitaine nemo"
+python3 generer_transformer.py --mode code "def trier(liste):"
+```
+
+Le modèle entraîné est dans `transformer.json`. Il produit un français
+d'allure littéraire et des fragments de code Python reconnaissables,
+mais il mélange encore les deux modes et invente des mots : 179 000
+paramètres et 64 caractères de contexte restent très loin d'un LLM.
+
+## Vers un LLM complet, code dans tous les langages
+
+Prochaine étape, en cours de construction dans ce dépôt :
+
+- [`tokenizer_bpe.py`](tokenizer_bpe.py) : tokenizer BPE entraîné de
+  zéro sur le corpus, pour prédire des morceaux de mots plutôt que des
+  caractères, comme les grands modèles.
+- [`generateur_code_multilangage.py`](generateur_code_multilangage.py) :
+  génère [`data/code_multilangage.txt`](data/code_multilangage.txt),
+  891 962 caractères de code original en **32 langages** (Python,
+  JavaScript, TypeScript, Java, C, C++, C#, Go, Rust, PHP, Ruby, Swift,
+  Kotlin, Scala, Haskell, Lua, Perl, R, SQL, HTML, CSS, Bash,
+  PowerShell, Dart, Elixir, Julia, Objective-C, Assembleur, Zig, OCaml,
+  Erlang, F#), étiquetés `### code <langage>`.
+- Ensuite : Transformer plus grand (millions de paramètres, contexte en
+  tokens), corpus agrandi (romans entiers), puis affinage
+  instructions/chat et interface de discussion.
+
+La limite honnête : sur CPU, on vise des millions de paramètres, pas
+des milliards. L'architecture et le processus sont ceux d'un LLM ; la
+taille reste celle d'un mini-LLM, entièrement entraîné de zéro.
 
 ## Tests
 
