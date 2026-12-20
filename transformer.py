@@ -244,11 +244,15 @@ class Transformer:
     def entrainer(self, ids: np.ndarray, etapes: int = 4000,
                   taille_lot: int = 32, taux: float = 0.003,
                   graine: int = 0, afficher_toutes: int = 500,
-                  rappel=None) -> list[float]:
-        """ids : le corpus entier encodé. Fenêtres aléatoires de `contexte`."""
-        rng = np.random.default_rng(graine)
+                  rappel=None, etape_debut: int = 0) -> list[float]:
+        """ids : le corpus entier encodé. Fenêtres aléatoires de `contexte`.
+
+        `etape_debut` permet de reprendre un entraînement interrompu :
+        le calendrier de taux d'apprentissage reste celui du total visé.
+        """
+        rng = np.random.default_rng(graine + etape_debut)
         historique = []
-        for etape in range(1, etapes + 1):
+        for etape in range(etape_debut + 1, etapes + 1):
             debuts = rng.integers(0, len(ids) - self.contexte - 1,
                                   size=taille_lot)
             x = np.stack([ids[d:d + self.contexte] for d in debuts])
