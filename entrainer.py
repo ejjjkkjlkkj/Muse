@@ -1,4 +1,4 @@
-"""Entraîne le modèle de zéro sur data/corpus.txt et sauvegarde modele.json.
+"""Entraîne le modèle de zéro sur le corpus littéraire et sauvegarde modele.json.
 
 10 % des lignes du corpus sont mises de côté comme validation : le modèle
 ne les voit jamais pendant l'entraînement, ce qui permet de mesurer s'il
@@ -16,8 +16,8 @@ RACINE = Path(__file__).parent
 
 def main() -> None:
     parseur = argparse.ArgumentParser(description=__doc__)
-    parseur.add_argument("--etapes", type=int, default=15000)
-    parseur.add_argument("--corpus", type=Path, default=RACINE / "data" / "corpus.txt")
+    parseur.add_argument("--etapes", type=int, default=12000)
+    parseur.add_argument("--corpus", type=Path, default=RACINE / "data" / "corpus_litterature.txt")
     parseur.add_argument("--sortie", type=Path, default=RACINE / "modele.json")
     args = parseur.parse_args()
 
@@ -36,14 +36,14 @@ def main() -> None:
     print(f"perte de validation avant entraînement : {modele.perte(x_val, y_val):.4f}")
 
     modele.entrainer(texte_entrainement, etapes=args.etapes,
-                     afficher_toutes=1500)
+                     afficher_toutes=1000)
 
     print(f"perte de validation après entraînement : {modele.perte(x_val, y_val):.4f}")
     modele.sauvegarder(args.sortie)
     print(f"modèle sauvegardé dans {args.sortie}")
-    for debut in ("bonjour", "le matin", "pour comprendre"):
+    for debut in ("paris", "le capitaine", "la mer"):
         print(f"\nexemple de génération à partir de « {debut} » :")
-        print(modele.generer(debut, longueur=180, temperature=0.7, graine=1))
+        print(modele.generer(debut, longueur=180, temperature=0.8, graine=1))
 
 
 if __name__ == "__main__":

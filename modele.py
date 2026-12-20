@@ -23,9 +23,9 @@ class ModeleLangage:
     def __init__(
         self,
         vocabulaire: list[str],
-        contexte: int = 12,
-        dimension_embedding: int = 20,
-        dimension_cachee: int = 96,
+        contexte: int = 16,
+        dimension_embedding: int = 24,
+        dimension_cachee: int = 128,
         graine: int = 42,
     ) -> None:
         self.vocabulaire = vocabulaire
@@ -127,7 +127,7 @@ class ModeleLangage:
         self,
         texte: str,
         etapes: int = 3000,
-        taille_lot: int = 128,
+        taille_lot: int = 256,
         taux: float = 0.01,
         graine: int = 0,
         afficher_toutes: int = 500,
